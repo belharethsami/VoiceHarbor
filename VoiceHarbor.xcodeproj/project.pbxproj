@@ -1,0 +1,679 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		095C9695A1C78A875D3B827D /* Studio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E2B07105DC48A46E22606BD /* Studio.swift */; };
+		0B9B9E58357ECBD11D8124AE /* VoiceHarborUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA199069C5D0B47A4C8C32D /* VoiceHarborUITests.swift */; };
+		0D8DC2B8B767725112335A53 /* BlueEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00964C05A8F3A0424EC57354 /* BlueEngine.swift */; };
+		1330FBBDE5D28AD523A6F7FE /* PiperImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 069CDD249C32551160BFDB2D /* PiperImport.swift */; };
+		1E4D53FC1512EB351BD4B392 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3CEFA6B7E5094048B0AB95EF /* Accelerate.framework */; };
+		248FAB88344443DFA1071534 /* VoiceHarborApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E3E0E7434287E3DA01A882 /* VoiceHarborApp.swift */; };
+		257AC79505935827D28CB577 /* HubSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2195984B9AE2C35EB1D10ED /* HubSearch.swift */; };
+		31C3FBE308427524B74B39D9 /* VoiceHarborBlue.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D2EF8558BF0ED7EBD0532C2 /* VoiceHarborBlue.xcframework */; };
+		3F039B05D8A0AF06D49F6F59 /* BlueCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 0919D5C1D6030EA6DF4746E6 /* BlueCatalog.json */; };
+		3FB907869B321EEDAB15D84A /* SherpaAcknowledgements.txt in Resources */ = {isa = PBXBuildFile; fileRef = DA28E043E3DCA5F923E26CC9 /* SherpaAcknowledgements.txt */; };
+		4F8A4A12704B3A0681CEB1FE /* CoreML.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94276DE22661246286D11EDE /* CoreML.framework */; };
+		562337DA1DA4A76B9ADDB894 /* sherpa-onnx.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 317F735825C9E650850D0FAD /* sherpa-onnx.xcframework */; };
+		689F9EF8387C181A25E47422 /* VoicePack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6ACFACFC725EBB77B36A41 /* VoicePack.swift */; };
+		76280C551022A9E59863063C /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73273C062B8C56AEEAAB40C0 /* Security.framework */; };
+		8572FC44CF24E6D94733665C /* HuggingFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB908D1A64239A94B1CB11A /* HuggingFace.swift */; };
+		920186AA55028524B6F0128C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF998534166FF4579F9AFEA9 /* Assets.xcassets */; };
+		939D465654FD645B6AC248CD /* SherpaPreflight.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF45214AEEFC5865E126C0E8 /* SherpaPreflight.swift */; };
+		A24F675B82677BAF411DC4AD /* ModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1102B48287CFB2D4418DDE86 /* ModelStore.swift */; };
+		AAB29B356E8D9BAD69386744 /* BlueAcknowledgements.txt in Resources */ = {isa = PBXBuildFile; fileRef = 84874C1D52DEEA5D687DF287 /* BlueAcknowledgements.txt */; };
+		B2A63B493F897BC76131F56A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A26D7FD44A9DA59F82E5B3E /* PrivacyInfo.xcprivacy */; };
+		B710FD3FB55D2AFEB4C59845 /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A5035268C4F633C913691AC /* libc++.tbd */; };
+		C16BE50443BA73114F711CE3 /* HubSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BA0199F0A8971667F7E3DE /* HubSearchView.swift */; };
+		C96B48988A6351B787ED66F6 /* VoiceLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4276F6AD50F24ED1D196C182 /* VoiceLibraryTests.swift */; };
+		D46032CE4F9D28F5A28EAA6E /* onnxruntime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2ED80F6E1B2E35ED44D3E0A7 /* onnxruntime.xcframework */; };
+		D82A26A5F1100861340AA6CD /* Catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 12DE21E3CB1F4CD2D7823B99 /* Catalog.json */; };
+		DBFE2EC664F1AB62EA464000 /* SherpaEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 775D37F79DCD9E8A2BB74A50 /* SherpaEngine.swift */; };
+		F7DA10C2E41B11587A3362F7 /* SherpaLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5A08D9BC179A70BA3D1720 /* SherpaLayout.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		304BCA4FEAB9EB86F464E64A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08DB76BA071C64745E99D77E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE2A9D68CC4BA7BD38072CC9;
+			remoteInfo = VoiceHarbor;
+		};
+		374E8A5BD6F3F372591F08FE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08DB76BA071C64745E99D77E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE2A9D68CC4BA7BD38072CC9;
+			remoteInfo = VoiceHarbor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00964C05A8F3A0424EC57354 /* BlueEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlueEngine.swift; sourceTree = "<group>"; };
+		069CDD249C32551160BFDB2D /* PiperImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperImport.swift; sourceTree = "<group>"; };
+		0919D5C1D6030EA6DF4746E6 /* BlueCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BlueCatalog.json; sourceTree = "<group>"; };
+		0F6ACFACFC725EBB77B36A41 /* VoicePack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePack.swift; sourceTree = "<group>"; };
+		1102B48287CFB2D4418DDE86 /* ModelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStore.swift; sourceTree = "<group>"; };
+		12DE21E3CB1F4CD2D7823B99 /* Catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Catalog.json; sourceTree = "<group>"; };
+		24E3E0E7434287E3DA01A882 /* VoiceHarborApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceHarborApp.swift; sourceTree = "<group>"; };
+		2D2EF8558BF0ED7EBD0532C2 /* VoiceHarborBlue.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = VoiceHarborBlue.xcframework; path = Engines/Blue/build/VoiceHarborBlue.xcframework; sourceTree = "<group>"; };
+		2E2B07105DC48A46E22606BD /* Studio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Studio.swift; sourceTree = "<group>"; };
+		2ED80F6E1B2E35ED44D3E0A7 /* onnxruntime.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = onnxruntime.xcframework; path = Vendor/ios/onnxruntime.xcframework; sourceTree = "<group>"; };
+		317F735825C9E650850D0FAD /* sherpa-onnx.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = "sherpa-onnx.xcframework"; path = "Vendor/ios/sherpa-onnx.xcframework"; sourceTree = "<group>"; };
+		385144D4B098F056F9DDEB98 /* VoiceHarborTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VoiceHarborTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3CEFA6B7E5094048B0AB95EF /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		4276F6AD50F24ED1D196C182 /* VoiceLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLibraryTests.swift; sourceTree = "<group>"; };
+		50BA0199F0A8971667F7E3DE /* HubSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubSearchView.swift; sourceTree = "<group>"; };
+		53D6F25235B9EE8B8E817E5C /* VoiceHarborUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VoiceHarborUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A26D7FD44A9DA59F82E5B3E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5FA199069C5D0B47A4C8C32D /* VoiceHarborUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceHarborUITests.swift; sourceTree = "<group>"; };
+		73273C062B8C56AEEAAB40C0 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		775D37F79DCD9E8A2BB74A50 /* SherpaEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SherpaEngine.swift; sourceTree = "<group>"; };
+		7E5A08D9BC179A70BA3D1720 /* SherpaLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SherpaLayout.swift; sourceTree = "<group>"; };
+		84874C1D52DEEA5D687DF287 /* BlueAcknowledgements.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = BlueAcknowledgements.txt; sourceTree = "<group>"; };
+		928893C25BC5DDF20B8322BD /* VoiceHarbor.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VoiceHarbor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		94276DE22661246286D11EDE /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
+		9A5035268C4F633C913691AC /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
+		A2195984B9AE2C35EB1D10ED /* HubSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubSearch.swift; sourceTree = "<group>"; };
+		BAB908D1A64239A94B1CB11A /* HuggingFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HuggingFace.swift; sourceTree = "<group>"; };
+		CF45214AEEFC5865E126C0E8 /* SherpaPreflight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SherpaPreflight.swift; sourceTree = "<group>"; };
+		DA28E043E3DCA5F923E26CC9 /* SherpaAcknowledgements.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SherpaAcknowledgements.txt; sourceTree = "<group>"; };
+		FF998534166FF4579F9AFEA9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FB7A5F436623BB159A882244 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				562337DA1DA4A76B9ADDB894 /* sherpa-onnx.xcframework in Frameworks */,
+				D46032CE4F9D28F5A28EAA6E /* onnxruntime.xcframework in Frameworks */,
+				31C3FBE308427524B74B39D9 /* VoiceHarborBlue.xcframework in Frameworks */,
+				1E4D53FC1512EB351BD4B392 /* Accelerate.framework in Frameworks */,
+				4F8A4A12704B3A0681CEB1FE /* CoreML.framework in Frameworks */,
+				76280C551022A9E59863063C /* Security.framework in Frameworks */,
+				B710FD3FB55D2AFEB4C59845 /* libc++.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		002435A2E7E982BABECAC3C0 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				4276F6AD50F24ED1D196C182 /* VoiceLibraryTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		0C64A1C79F527DC727AEE8BF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3CEFA6B7E5094048B0AB95EF /* Accelerate.framework */,
+				94276DE22661246286D11EDE /* CoreML.framework */,
+				9A5035268C4F633C913691AC /* libc++.tbd */,
+				2ED80F6E1B2E35ED44D3E0A7 /* onnxruntime.xcframework */,
+				73273C062B8C56AEEAAB40C0 /* Security.framework */,
+				317F735825C9E650850D0FAD /* sherpa-onnx.xcframework */,
+				2D2EF8558BF0ED7EBD0532C2 /* VoiceHarborBlue.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1B23E07E8991A448D0CC92F9 /* Sherpa */ = {
+			isa = PBXGroup;
+			children = (
+				12DE21E3CB1F4CD2D7823B99 /* Catalog.json */,
+				069CDD249C32551160BFDB2D /* PiperImport.swift */,
+				DA28E043E3DCA5F923E26CC9 /* SherpaAcknowledgements.txt */,
+				775D37F79DCD9E8A2BB74A50 /* SherpaEngine.swift */,
+				7E5A08D9BC179A70BA3D1720 /* SherpaLayout.swift */,
+				CF45214AEEFC5865E126C0E8 /* SherpaPreflight.swift */,
+			);
+			path = Sherpa;
+			sourceTree = "<group>";
+		};
+		27BF78EFF221D77CE4DDEF2C /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				5FA199069C5D0B47A4C8C32D /* VoiceHarborUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		37136813EFA831D93C7C8246 = {
+			isa = PBXGroup;
+			children = (
+				85E48AC4E8E715810E611F2C /* App */,
+				AB151BD25E0F7EDAE169F178 /* Engines */,
+				C6F6199B92CDC7833812D7A0 /* Library */,
+				002435A2E7E982BABECAC3C0 /* Tests */,
+				27BF78EFF221D77CE4DDEF2C /* UITests */,
+				0C64A1C79F527DC727AEE8BF /* Frameworks */,
+				764B211085649B8BAD4DFE8A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		764B211085649B8BAD4DFE8A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				928893C25BC5DDF20B8322BD /* VoiceHarbor.app */,
+				385144D4B098F056F9DDEB98 /* VoiceHarborTests.xctest */,
+				53D6F25235B9EE8B8E817E5C /* VoiceHarborUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		85E48AC4E8E715810E611F2C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FF998534166FF4579F9AFEA9 /* Assets.xcassets */,
+				50BA0199F0A8971667F7E3DE /* HubSearchView.swift */,
+				5A26D7FD44A9DA59F82E5B3E /* PrivacyInfo.xcprivacy */,
+				2E2B07105DC48A46E22606BD /* Studio.swift */,
+				24E3E0E7434287E3DA01A882 /* VoiceHarborApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8A2CF24FC2A8A8CC6B2AA9DF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0919D5C1D6030EA6DF4746E6 /* BlueCatalog.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AB151BD25E0F7EDAE169F178 /* Engines */ = {
+			isa = PBXGroup;
+			children = (
+				FDE8FD1486A5862A1D83E23A /* Blue */,
+				1B23E07E8991A448D0CC92F9 /* Sherpa */,
+			);
+			path = Engines;
+			sourceTree = "<group>";
+		};
+		C6F6199B92CDC7833812D7A0 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				A2195984B9AE2C35EB1D10ED /* HubSearch.swift */,
+				BAB908D1A64239A94B1CB11A /* HuggingFace.swift */,
+				1102B48287CFB2D4418DDE86 /* ModelStore.swift */,
+				0F6ACFACFC725EBB77B36A41 /* VoicePack.swift */,
+				8A2CF24FC2A8A8CC6B2AA9DF /* Resources */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		FDE8FD1486A5862A1D83E23A /* Blue */ = {
+			isa = PBXGroup;
+			children = (
+				84874C1D52DEEA5D687DF287 /* BlueAcknowledgements.txt */,
+				00964C05A8F3A0424EC57354 /* BlueEngine.swift */,
+			);
+			path = Blue;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3420027DC3C2F2AEF768DDA1 /* VoiceHarborUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 96D2AE8A0E0F61981E9BCAAB /* Build configuration list for PBXNativeTarget "VoiceHarborUITests" */;
+			buildPhases = (
+				B936CEA803E95667B3B703EA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A550EA635E1041E636CC68AB /* PBXTargetDependency */,
+			);
+			name = VoiceHarborUITests;
+			packageProductDependencies = (
+			);
+			productName = VoiceHarborUITests;
+			productReference = 53D6F25235B9EE8B8E817E5C /* VoiceHarborUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		7BE714E0CCE8198D2BE2DB1D /* VoiceHarborTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 17D75B9F5FEA6BD019EACDC2 /* Build configuration list for PBXNativeTarget "VoiceHarborTests" */;
+			buildPhases = (
+				DE10103D28A5EEEF0B442D7A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				83CC870CFCA8D97B47ECE800 /* PBXTargetDependency */,
+			);
+			name = VoiceHarborTests;
+			packageProductDependencies = (
+			);
+			productName = VoiceHarborTests;
+			productReference = 385144D4B098F056F9DDEB98 /* VoiceHarborTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DE2A9D68CC4BA7BD38072CC9 /* VoiceHarbor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B648EF280B782783B4DBA05 /* Build configuration list for PBXNativeTarget "VoiceHarbor" */;
+			buildPhases = (
+				1ADC07FB8764C3CFFC2F0CBC /* Sources */,
+				9E495DEB4A91893284AAD5B0 /* Resources */,
+				FB7A5F436623BB159A882244 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VoiceHarbor;
+			packageProductDependencies = (
+			);
+			productName = VoiceHarbor;
+			productReference = 928893C25BC5DDF20B8322BD /* VoiceHarbor.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		08DB76BA071C64745E99D77E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3420027DC3C2F2AEF768DDA1 = {
+						TestTargetID = DE2A9D68CC4BA7BD38072CC9;
+					};
+				};
+			};
+			buildConfigurationList = CD6DE49A8A7552ED7B81F450 /* Build configuration list for PBXProject "VoiceHarbor" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 37136813EFA831D93C7C8246;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 764B211085649B8BAD4DFE8A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DE2A9D68CC4BA7BD38072CC9 /* VoiceHarbor */,
+				7BE714E0CCE8198D2BE2DB1D /* VoiceHarborTests */,
+				3420027DC3C2F2AEF768DDA1 /* VoiceHarborUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9E495DEB4A91893284AAD5B0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				920186AA55028524B6F0128C /* Assets.xcassets in Resources */,
+				AAB29B356E8D9BAD69386744 /* BlueAcknowledgements.txt in Resources */,
+				3F039B05D8A0AF06D49F6F59 /* BlueCatalog.json in Resources */,
+				D82A26A5F1100861340AA6CD /* Catalog.json in Resources */,
+				B2A63B493F897BC76131F56A /* PrivacyInfo.xcprivacy in Resources */,
+				3FB907869B321EEDAB15D84A /* SherpaAcknowledgements.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1ADC07FB8764C3CFFC2F0CBC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D8DC2B8B767725112335A53 /* BlueEngine.swift in Sources */,
+				257AC79505935827D28CB577 /* HubSearch.swift in Sources */,
+				C16BE50443BA73114F711CE3 /* HubSearchView.swift in Sources */,
+				8572FC44CF24E6D94733665C /* HuggingFace.swift in Sources */,
+				A24F675B82677BAF411DC4AD /* ModelStore.swift in Sources */,
+				1330FBBDE5D28AD523A6F7FE /* PiperImport.swift in Sources */,
+				DBFE2EC664F1AB62EA464000 /* SherpaEngine.swift in Sources */,
+				F7DA10C2E41B11587A3362F7 /* SherpaLayout.swift in Sources */,
+				939D465654FD645B6AC248CD /* SherpaPreflight.swift in Sources */,
+				095C9695A1C78A875D3B827D /* Studio.swift in Sources */,
+				248FAB88344443DFA1071534 /* VoiceHarborApp.swift in Sources */,
+				689F9EF8387C181A25E47422 /* VoicePack.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B936CEA803E95667B3B703EA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B9B9E58357ECBD11D8124AE /* VoiceHarborUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE10103D28A5EEEF0B442D7A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C96B48988A6351B787ED66F6 /* VoiceLibraryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		83CC870CFCA8D97B47ECE800 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE2A9D68CC4BA7BD38072CC9 /* VoiceHarbor */;
+			targetProxy = 374E8A5BD6F3F372591F08FE /* PBXContainerItemProxy */;
+		};
+		A550EA635E1041E636CC68AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE2A9D68CC4BA7BD38072CC9 /* VoiceHarbor */;
+			targetProxy = 304BCA4FEAB9EB86F464E64A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		18BFADB17E75776E1486F549 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2DAD44478DD24F1D99549AC5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.belharethsami.voiceharbor.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = VoiceHarbor;
+			};
+			name = Debug;
+		};
+		3D385295745AC26C1943B6D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.belharethsami.voiceharbor.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceHarbor.app/VoiceHarbor";
+			};
+			name = Release;
+		};
+		549B3B35A8C9C2A87C4D7350 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		71437DE1F6B9A52C95C464A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Engines/Blue/build\"",
+					"\"Vendor/ios\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = VoiceHarbor;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.belharethsami.voiceharbor;
+				PRODUCT_NAME = VoiceHarbor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		835191625B33F09992FF34E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.belharethsami.voiceharbor.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VoiceHarbor.app/VoiceHarbor";
+			};
+			name = Debug;
+		};
+		9D9B4F39E9ACFC5414192BFF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Engines/Blue/build\"",
+					"\"Vendor/ios\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = VoiceHarbor;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.belharethsami.voiceharbor;
+				PRODUCT_NAME = VoiceHarbor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D9F7C4AE0091016C41622534 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.belharethsami.voiceharbor.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = VoiceHarbor;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		17D75B9F5FEA6BD019EACDC2 /* Build configuration list for PBXNativeTarget "VoiceHarborTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				835191625B33F09992FF34E1 /* Debug */,
+				3D385295745AC26C1943B6D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8B648EF280B782783B4DBA05 /* Build configuration list for PBXNativeTarget "VoiceHarbor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71437DE1F6B9A52C95C464A2 /* Debug */,
+				9D9B4F39E9ACFC5414192BFF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		96D2AE8A0E0F61981E9BCAAB /* Build configuration list for PBXNativeTarget "VoiceHarborUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2DAD44478DD24F1D99549AC5 /* Debug */,
+				D9F7C4AE0091016C41622534 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CD6DE49A8A7552ED7B81F450 /* Build configuration list for PBXProject "VoiceHarbor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18BFADB17E75776E1486F549 /* Debug */,
+				549B3B35A8C9C2A87C4D7350 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 08DB76BA071C64745E99D77E /* Project object */;
+}

@@ -1,0 +1,208 @@
+[
+  {
+    "id": "kitten-nano",
+    "title": "Kitten Nano",
+    "engine": "sherpa",
+    "languages": [
+      "en"
+    ],
+    "sourceURL": "https://huggingface.co/csukuangfj/kitten-nano-en-v0_1-fp16",
+    "licenseURL": "https://huggingface.co/csukuangfj/kitten-nano-en-v0_1-fp16/blob/2f82cb5390e25056d71ef39f076e9dec727e3113/LICENSE",
+    "files": [
+      {
+        "path": "model.onnx",
+        "url": "https://huggingface.co/csukuangfj/kitten-nano-en-v0_1-fp16/resolve/2f82cb5390e25056d71ef39f076e9dec727e3113/model.fp16.onnx",
+        "sha256": "6b42d25df767db408d95738b464f02168a9cfb76367c1b2b9e90095485981407",
+        "bytes": 23848586
+      },
+      {
+        "path": "tokens.txt",
+        "url": "https://huggingface.co/csukuangfj/kitten-nano-en-v0_1-fp16/resolve/2f82cb5390e25056d71ef39f076e9dec727e3113/tokens.txt",
+        "sha256": "934a4188addc7665dd3410256bb622169242357fbb99d840d9351209b486dabb",
+        "bytes": 1064
+      },
+      {
+        "path": "voices.bin",
+        "url": "https://huggingface.co/csukuangfj/kitten-nano-en-v0_1-fp16/resolve/2f82cb5390e25056d71ef39f076e9dec727e3113/voices.bin",
+        "sha256": "138cf3a7afd0ebf1f9d6fb72f49e960ef8405252eaff5d130cf3fba1b038a741",
+        "bytes": 8192
+      },
+      {
+        "path": "lexicon.txt",
+        "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
+        "sha256": "8b67ae549a465eee78f92ecb74644ad90c3c58ce65f19c68baf85878a10ef73a",
+        "bytes": 6305773
+      }
+    ],
+    "options": {
+      "architecture": "kitten"
+    }
+  },
+  {
+    "id": "melo-mandarin",
+    "title": "MeloTTS Mandarin",
+    "engine": "sherpa",
+    "languages": [
+      "zh-Hans"
+    ],
+    "sourceURL": "https://huggingface.co/csukuangfj/vits-melo-tts-zh_en",
+    "licenseURL": "https://huggingface.co/csukuangfj/vits-melo-tts-zh_en/blob/a0d5c6a264c0ef92d70d8661d8cc502d79627cd6/LICENSE",
+    "files": [
+      {
+        "path": "model.onnx",
+        "url": "https://huggingface.co/csukuangfj/vits-melo-tts-zh_en/resolve/a0d5c6a264c0ef92d70d8661d8cc502d79627cd6/model.int8.onnx",
+        "sha256": "f085f5079e05f039b800aeb542f5253c26a303211b0c6465d0d9387977855a63",
+        "bytes": 53517430
+      },
+      {
+        "path": "tokens.txt",
+        "url": "https://huggingface.co/csukuangfj/vits-melo-tts-zh_en/resolve/a0d5c6a264c0ef92d70d8661d8cc502d79627cd6/tokens.txt",
+        "sha256": "d18664a7e12bd7ea1022ddaf951e534e136815016c5a809d6b64156bffb4369d",
+        "bytes": 655
+      },
+      {
+        "path": "lexicon.txt",
+        "url": "https://huggingface.co/csukuangfj/vits-melo-tts-zh_en/resolve/a0d5c6a264c0ef92d70d8661d8cc502d79627cd6/lexicon.txt",
+        "sha256": "7236884b02435ac5d10cf69b4be40a61b45aa676b5300f0e412f185748fee528",
+        "bytes": 6837671
+      }
+    ],
+    "options": {
+      "architecture": "vits"
+    }
+  },
+  {
+    "id": "supertonic-3",
+    "title": "Supertonic 3",
+    "engine": "sherpa",
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "ar",
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "lt",
+      "lv",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sv",
+      "tr",
+      "uk",
+      "vi"
+    ],
+    "sourceURL": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+    "licenseURL": "https://huggingface.co/Supertone/supertonic-3#license",
+    "files": [
+      {
+        "path": "duration.onnx",
+        "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/duration_predictor.int8.onnx",
+        "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+        "bytes": 3700147
+      },
+      {
+        "path": "encoder.onnx",
+        "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/text_encoder.int8.onnx",
+        "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+        "bytes": 36416150
+      },
+      {
+        "path": "estimator.onnx",
+        "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vector_estimator.int8.onnx",
+        "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+        "bytes": 78400833
+      },
+      {
+        "path": "vocoder.onnx",
+        "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vocoder.int8.onnx",
+        "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+        "bytes": 25991073
+      },
+      {
+        "path": "tts.json",
+        "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/tts.json",
+        "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+        "bytes": 8253
+      },
+      {
+        "path": "unicode_indexer.bin",
+        "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/unicode_indexer.bin",
+        "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+        "bytes": 262144
+      },
+      {
+        "path": "voice.bin",
+        "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/voice.bin",
+        "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+        "bytes": 517168
+      }
+    ],
+    "options": {
+      "architecture": "supertonic"
+    }
+  },
+  {
+    "id": "kokoro-82m",
+    "title": "Kokoro 82M",
+    "engine": "sherpa",
+    "languages": [
+      "en",
+      "zh-Hans"
+    ],
+    "sourceURL": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "licenseURL": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/blob/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/LICENSE",
+    "files": [
+      {
+        "path": "model.onnx",
+        "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/model.int8.onnx",
+        "sha256": "75635ea3b85a32d00094dcdd61a258aba87c160f7c264c304a7b3ae9d734195e",
+        "bytes": 114202993
+      },
+      {
+        "path": "voices.bin",
+        "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/voices.bin",
+        "sha256": "1c5a5b983d3d50d8586d437a51f3faa2da7919ce76a013c081e65671a3447c29",
+        "bytes": 28200960
+      },
+      {
+        "path": "tokens.txt",
+        "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/tokens.txt",
+        "sha256": "6ebb6bb288f20f3ae8d004d3c2ca27697da27c037d75e81a60e2a6a663f95425",
+        "bytes": 687
+      },
+      {
+        "path": "lexicon-en.txt",
+        "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/lexicon-us-en.txt",
+        "sha256": "7daaab53a181be9885b853a8582bf1838186317e5dadacbcef9c426d6fa0da14",
+        "bytes": 5956885
+      },
+      {
+        "path": "lexicon-zh.txt",
+        "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/lexicon-zh.txt",
+        "sha256": "902bc2d20ac7c449c5ecbbbb23c89d12119c03ed5b8ed27f114f0260c9e35229",
+        "bytes": 2365182
+      }
+    ],
+    "options": {
+      "architecture": "kokoro",
+      "lexicons": "lexicon-en.txt,lexicon-zh.txt"
+    }
+  }
+]

@@ -1,0 +1,237 @@
+--- a/blue-rs/Cargo.toml
++++ b/blue-rs/Cargo.toml
+@@ -5,20 +5,15 @@
+ 
+ [dependencies]
+ anyhow = "1"
+-# The GPU worker's wire format (ve_worker.rs): f32 tensors as bytes.
+-bytemuck = "1"
+ # The site front end's lookaround and backreference regexes, kept as written.
+ fancy-regex = "0.14"
+-# The vector estimator on the GPU (ve_gpu.rs): the BlueTTS site's Rust engine.
+-bluetts-engine = { path = "../bluetts-engine" }
+ # The Hebrew text normaliser of the BlueV3 release (he_normalize).
+ heb-tts-normalizer = "=0.2.0"
+ ndarray = "0.17"
+ # The release's G2P for English, German, Spanish, Italian and Russian, at the
+ # commit its training labels were made with (MANIFEST.json, polyg2p_commit).
+ polyg2p = { git = "https://github.com/maxmelichov/polyg2p", rev = "cbb613499adcda2d3039861c7d347c902e60fbd0" }
+-pollster = "0.4"
+-ort = { version = "=2.0.0-rc.11", features = ["ndarray"] }
++ort = { version = "=2.0.0-rc.11", default-features = false, features = ["std", "ndarray"] }
+ rand = "0.9"
+ rand_distr = "0.5"
+ regex = "1"
+--- a/renikud-plus-rs/Cargo.toml
++++ b/renikud-plus-rs/Cargo.toml
+@@ -7,7 +7,7 @@
+ 
+ [dependencies]
+ anyhow = "1"
+-ort = { version = "=2.0.0-rc.11", features = ["ndarray"] }
++ort = { version = "=2.0.0-rc.11", default-features = false, features = ["std", "ndarray"] }
+ regex = "1"
+ serde_json = "1"
+ unicode-normalization = "0.1"
+--- a/blue-rs/src/lib.rs
++++ b/blue-rs/src/lib.rs
+@@ -28,10 +28,6 @@
+ pub mod numpy_rng;
+ pub mod phonemize;
+ mod text;
+-pub mod gpu_flow;
+-pub mod gpu_verdict;
+-pub mod ve_gpu;
+-pub mod ve_worker;
+ 
+ use std::{collections::BTreeMap, fs, path::Path};
+ 
+@@ -155,17 +151,7 @@
+     /// `tts.json`'s `"model"`: the checkpoint the graphs are.
+     model: Option<String>,
+     last_chunks: Vec<ChunkInfo>,
+-    /// The site's Rust engine for the flow (wgpu: Metal, Vulkan or DX12),
+-    /// in-process or in a worker process (see `gpu_flow.rs`). `None` on
+-    /// Windows unless asked for (see [`gpu_flow_wanted`]), without a usable
+-    /// GPU, with `MAMBOTTS_VE_BACKEND=ort`, when it failed before on this
+-    /// adapter and driver, or after it failed once; the ONNX Runtime graph
+-    /// runs the flow then.
+-    gpu: Option<gpu_flow::GpuFlow>,
+-    /// The GPU engine while it is still opening. Compiling its kernels can
+-    /// take half a minute, so the model loads and speaks on
+-    /// ONNX Runtime meanwhile and switches at the next chunk once it is ready.
+-    gpu_opening: Option<std::thread::JoinHandle<Option<gpu_flow::GpuFlow>>>,
++
+ }
+ 
+ /// The bundle's dynamic-int8 vector estimator (BlueV3-onnx f0db559, BlueTTS
+@@ -267,30 +253,6 @@
+     Ok((check(load_session(&path)?, &path)?, Precision::Fp32))
+ }
+ 
+-/// Whether to open the GPU flow engine, from `MAMBOTTS_VE_BACKEND`: `ort`
+-/// never, `gpu` always, and otherwise everywhere but Windows.
+-///
+-/// Windows runs ONNX Runtime on the CPU by default. The GPU engine compiles
+-/// its kernels through whatever graphics driver the machine has, and on
+-/// Windows that went wrong in ways the app cannot recover from: an AMD Radeon
+-/// iGPU computes them wrongly on Vulkan (caught by the self-check), FXC takes
+-/// many minutes, and a driver that crashes or hangs takes the whole server
+-/// down with it, so generation stops working instead of falling back. The CPU
+-/// path is the one every Windows machine could already fall back to.
+-///
+-/// The engine now runs in a worker process by default (`gpu_flow.rs`), where a
+-/// driver crash or hang costs only the GPU; once that is verified on Windows,
+-/// the GPU becomes the default there by replacing `!cfg!(windows)` with `true`.
+-pub(crate) fn gpu_flow_wanted(setting: Option<&str>) -> bool {
+-    match setting.map(str::trim) {
+-        Some(value) if value.eq_ignore_ascii_case("ort") => false,
+-        Some(value) if value.eq_ignore_ascii_case("gpu") => true,
+-        _ => !cfg!(windows),
+-    }
+-}
+-
+-/// What one chunk of the last run was: its phonemes, ids, durations and
+-/// latent length (the site's per-chunk `info`).
+ #[derive(Clone, Debug)]
+ pub struct ChunkInfo {
+     pub phonemes: String,
+@@ -362,33 +324,7 @@
+ }
+ 
+ impl BlueTts {
+-    /// The bundle in `dir`, with the GPU flow engine as the environment
+-    /// says (see [`gpu_flow::GpuOptions::from_env`]) and the vector
+-    /// estimator's precision from `MAMBOTTS_PRECISION` (default auto: see
+-    /// [`PrecisionSetting::resolve`]).
+-    pub fn from_dir(dir: impl AsRef<Path>) -> Result<Self> {
+-        Self::from_dir_with_options(dir, gpu_flow::GpuOptions::from_env(), PrecisionSetting::from_env())
+-    }
+-
+-    /// [`BlueTts::from_dir`] with the GPU flow engine opened as `gpu` says.
+-    pub fn from_dir_with(dir: impl AsRef<Path>, gpu: gpu_flow::GpuOptions) -> Result<Self> {
+-        Self::from_dir_with_options(dir, gpu, PrecisionSetting::from_env())
+-    }
+-
+-    /// Opens a bundle with the given vector estimator precision, whatever
+-    /// the environment says (the parity checks need float32).
+-    pub fn from_dir_with_precision(dir: impl AsRef<Path>, precision: PrecisionSetting) -> Result<Self> {
+-        Self::from_dir_with_options(dir, gpu_flow::GpuOptions::from_env(), precision)
+-    }
+-
+-    /// Opens a bundle with the GPU flow engine as `gpu` says and the given
+-    /// vector estimator precision for ONNX Runtime.
+-    pub fn from_dir_with_options(
+-        dir: impl AsRef<Path>,
+-        gpu: gpu_flow::GpuOptions,
+-        precision: PrecisionSetting,
+-    ) -> Result<Self> {
+-        let dir = dir.as_ref();
++    pub fn open_mobile(dir: &Path, precision: PrecisionSetting) -> Result<Self> {
+         let tokenizer = Tokenizer::from_json(dir.join("vocab.json"))?;
+         if !tokenizer.is_tagged() {
+             bail!(
+@@ -410,19 +346,6 @@
+             .map(|input| input.name().to_owned())
+             .unwrap_or_else(|| "latent".to_owned());
+         let (geometry, release, model) = load_config(dir.join("tts.json"))?;
+-        // The GPU engine runs the float32 graph whatever ONNX Runtime runs.
+-        let gpu_path = dir.join(FP32_VECTOR_ESTIMATOR);
+-        let gpu_opening = if gpu.wanted {
+-            std::thread::Builder::new()
+-                .name("bluev3-gpu-open".into())
+-                .spawn(move || gpu_flow::open(&gpu_path, &gpu))
+-                .map_err(|err| eprintln!("BlueV3 flow on ONNX Runtime: could not start the GPU engine: {err}"))
+-                .ok()
+-        } else {
+-            eprintln!("BlueV3 flow on ONNX Runtime (MAMBOTTS_VE_BACKEND=gpu tries the GPU engine)");
+-            None
+-        };
+-
+         Ok(Self {
+             dp: load_session(dir.join("duration_predictor_style.onnx"))?,
+             text_encoder: load_session(dir.join("text_encoder.onnx"))?,
+@@ -435,44 +358,13 @@
+             vocoder_input,
+             model,
+             last_chunks: Vec::new(),
+-            gpu: None,
+-            gpu_opening,
+         })
+-    }
+-
+-    /// Takes over the GPU engine once its background open has finished.
+-    fn adopt_gpu(&mut self, wait: bool) {
+-        if self.gpu_opening.as_ref().is_some_and(|handle| wait || handle.is_finished()) {
+-            let handle = self.gpu_opening.take().expect("checked above");
+-            // A panic while opening is one more reason to stay on ONNX Runtime.
+-            self.gpu = handle.join().ok().flatten();
+-        }
+-    }
+-
+-    /// Blocks until the GPU engine has opened or given up, for callers that
+-    /// need to know where the flow runs (see [`BlueTts::gpu_adapter`]).
+-    pub fn wait_for_gpu(&mut self) {
+-        self.adopt_gpu(true);
+     }
+ 
+     pub fn sample_rate(&self) -> u32 {
+         self.geometry.sample_rate as u32
+     }
+ 
+-    /// Where the flow runs: the GPU adapter's name, or `None` for ONNX
+-    /// Runtime (no adapter, `MAMBOTTS_VE_BACKEND=ort`, a failed self-check,
+-    /// a failure since, or still opening: see [`BlueTts::wait_for_gpu`]).
+-    pub fn gpu_adapter(&self) -> Option<&str> {
+-        self.gpu.as_ref().map(|gpu| gpu.adapter())
+-    }
+-
+-    /// Whether the GPU engine in use runs in this process or a worker.
+-    pub fn gpu_isolation(&self) -> Option<gpu_flow::Isolation> {
+-        self.gpu.as_ref().map(|gpu| gpu.isolation())
+-    }
+-
+-    /// The vector estimator graph ONNX Runtime runs (the GPU engine, when
+-    /// [`BlueTts::gpu_adapter`] names one, runs float32).
+     pub fn precision(&self) -> Precision {
+         self.precision
+     }
+@@ -743,37 +635,8 @@
+         let total_step = Array1::from_vec(vec![opts.total_step as f32]);
+         let cfg_scale = Array1::from_vec(vec![opts.cfg_scale]);
+ 
+-        // The site's engine runs the whole flow in one go; the same latent
+-        // as the graph's to ~1e-5. If it fails (in a worker: crashes, hangs,
+-        // answers wrongly), ONNX Runtime takes over for this chunk and every
+-        // later one, from the same noise.
+-        let mut gpu_done = false;
+-        self.adopt_gpu(false);
+-        if let Some(engine) = self.gpu.as_mut() {
+-            let flat = |array: &ndarray::Array3<f32>| -> Vec<f32> { array.iter().copied().collect() };
+-            match engine.flow(
+-                &flat(&text_emb),
+-                &flat(&text_mask),
+-                &flat(&style.ttl),
+-                &flat(&latent_mask),
+-                &flat(&xt),
+-                opts.total_step,
+-                opts.cfg_scale,
+-            ) {
+-                Ok(latent) => {
+-                    xt = ndarray::Array3::from_shape_vec(xt.raw_dim(), latent)
+-                        .context("GPU flow returned a latent of the wrong size")?;
+-                    gpu_done = true;
+-                }
+-                Err(err) => {
+-                    eprintln!("GPU flow failed, this chunk and the rest on ONNX Runtime: {err:#}");
+-                    self.gpu = None;
+-                }
+-            }
+-        }
+-
+         // One Euler step a run, with both guidance branches inside the graph.
+-        for step in (0..opts.total_step).filter(|_| !gpu_done) {
++        for step in 0..opts.total_step {
+             let current_step = Array1::from_vec(vec![step as f32]);
+             let out = self.vector_estimator.run(ort::inputs! {
+                 "noisy_latent" => Tensor::from_array(xt)?,

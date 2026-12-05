@@ -1,0 +1,4 @@
+module VoiceHarborBlue {
+    header "VoiceHarborBlue.h"
+    export *
+}
