@@ -23,6 +23,11 @@ actor ModelStore {
         }
     }
 
+    func partialIDs() -> Set<String> {
+        let dir = root.appendingPathComponent("Downloads", isDirectory: true)
+        return Set((try? fs.contentsOfDirectory(atPath: dir.path)) ?? [])
+    }
+
     func remove(_ pack: VoicePack) throws {
         try pack.validate()
         guard activeID != pack.id else { throw VoiceError("Cancel the download first.") }

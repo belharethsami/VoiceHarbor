@@ -54,10 +54,17 @@ struct HarborView: View {
                                     }.buttonStyle(.borderless)
                                 }.disabled(studio.working)
                             } else {
-                                Button { studio.install(pack) } label: {
-                                    Label("Download", systemImage: "arrow.down.circle")
-                                }.accessibilityIdentifier("download-" + pack.id)
-                                    .buttonStyle(.bordered).disabled(studio.downloading != nil || studio.working)
+                                HStack {
+                                    Button { studio.install(pack) } label: {
+                                        Label(studio.partialIDs.contains(pack.id) ? "Resume download" : "Download", systemImage: "arrow.down.circle")
+                                    }.accessibilityIdentifier("download-" + pack.id).buttonStyle(.bordered)
+                                    if studio.partialIDs.contains(pack.id) {
+                                        Spacer()
+                                        Button(role: .destructive) { pendingRemoval = pack } label: {
+                                            Image(systemName: "trash").accessibilityLabel("Discard partial download")
+                                        }
+                                    }
+                                }.disabled(studio.downloading != nil || studio.working)
                             }
                         }.padding(.vertical, 7).buttonStyle(.borderless)
                     }

@@ -6,6 +6,7 @@ import SwiftUI
 final class Studio: ObservableObject {
     @Published var catalog: [VoicePack] = []
     @Published var installed: [VoicePack] = []
+    @Published var partialIDs: Set<String> = []
     @Published var selectedID = ""
     @Published var language = "he"
     @Published var voice = "noa"
@@ -49,6 +50,7 @@ final class Studio: ObservableObject {
                 }
                 return try VoicePack.decode(Data(contentsOf: url))
             }
+            catalog = bundled
             if FileManager.default.fileExists(atPath: customCatalog.path) {
                 custom = try VoicePack.decode(Data(contentsOf: customCatalog))
             }
@@ -59,6 +61,7 @@ final class Studio: ObservableObject {
 
     func refresh() async {
         installed = await store.installed().sorted { $0.title < $1.title }
+        partialIDs = await store.partialIDs()
         if selected == nil { choose(installed.first) }
     }
 
@@ -112,6 +115,7 @@ final class Studio: ObservableObject {
                 await refresh()
                 if !Task.isCancelled { choose(pack) }
             } catch {
+                await refresh()
                 if !Task.isCancelled { self.error = error.localizedDescription }
             }
         }
